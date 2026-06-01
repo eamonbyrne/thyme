@@ -1,0 +1,104 @@
+output:
+  base_dir: data/thyme/
+proteome:
+  source: dummy
+  graph:
+    primary_k: 9
+    other_ks:
+    - 10
+    - 11
+    other_k_bonus: 0.2
+    lambda_edge: 0.1
+target_protein:
+  structuredb_id: 5oyl
+  ligandmpnn:
+    model_type: protein_mpnn
+    seed: 123
+    temperature: 0.2
+    file_ending: _thyme
+    chains_to_design:
+    - A
+    batch_size: 1
+    number_of_batches: 1
+  activity:
+    fixed_residues:
+    - A8 A47 A209 A354
+decoder:
+  num_start_nodes: 5
+  num_final_seqs_per_start_node: 5
+  beam_width: 10
+metrics:
+  immunogenicity:
+    enabled: true
+    mode: both
+    mhcnuggets_python_binary: python
+    mhcnuggets_module: mhcnuggets.src.predict
+    alleles_i:
+    - HLA-A01:01
+    - HLA-A02:01
+    - HLA-A02:03
+    - HLA-A02:06
+    - HLA-A03:01
+    - HLA-A11:01
+    - HLA-A23:01
+    - HLA-A24:02
+    - HLA-A26:01
+    - HLA-A30:01
+    - HLA-A30:02
+    - HLA-A31:01
+    - HLA-A32:01
+    - HLA-A33:01
+    - HLA-A68:01
+    - HLA-A68:02
+    - HLA-B07:02
+    - HLA-B08:01
+    - HLA-B15:01
+    - HLA-B35:01
+    - HLA-B40:01
+    - HLA-B44:02
+    - HLA-B44:03
+    - HLA-B51:01
+    - HLA-B53:01
+    - HLA-B57:01
+    - HLA-B58:01
+    alleles_ii:
+    - HLA-DRB101:01
+    - HLA-DRB103:01
+    - HLA-DRB104:01
+    - HLA-DRB104:05
+    - HLA-DRB107:01
+    - HLA-DRB108:02
+    - HLA-DRB109:01
+    - HLA-DRB111:01
+    - HLA-DRB112:01
+    - HLA-DRB113:02
+    - HLA-DRB115:01
+    - HLA-DRB301:01
+    - HLA-DRB302:02
+    - HLA-DRB401:01
+    - HLA-DRB501:01
+    - HLA-DQA105:01-DQB102:01
+    - HLA-DQA105:01-DQB103:01
+    - HLA-DQA103:01-DQB103:02
+    - HLA-DQA104:01-DQB104:02
+    - HLA-DQA101:01-DQB105:01
+    - HLA-DQA101:02-DQB106:02
+    - HLA-DPA102:01-DPB101:01
+    - HLA-DPA101:03-DPB102:01
+    - HLA-DPA101:03-DPB104:01
+    - HLA-DPA103:01-DPB104:02
+    - HLA-DPA102:01-DPB105:01
+    - HLA-DPA102:01-DPB114:01
+    lengths_i:
+    - 8
+    - 9
+    - 10
+    - 11
+    lengths_ii:
+    - 15
+    strong_ic50_threshold: 50.0
+    weak_ic50_threshold: 500.0
+    cache_dir: data/immunogenicity_predictions
+    timeout: 3600
+  structure:
+    enabled: false

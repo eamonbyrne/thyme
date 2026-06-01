@@ -1,0 +1,21 @@
+target_id,target_protein.structuredb_id,target_protein.ligandmpnn.chains_to_design,target_protein.ligandmpnn.parse_these_chains_only,target_protein.ligandmpnn.reference_length_mode,target_protein.activity.fixed_residues
+hba1_1a00,1a00,"[""A""]","[""A""]",structure,"[""A58 A87""]"
+pembro_5jxe,5jxe,"[""C,D""]","[""B,C,D""]",uniprot,"[""C25 C26 C27 C28 C29 C30 C31 C32 C33 C34 C35 C36 C52 C53 C54 C55 C56 C57 C94 C95 C96 C97 C98 C99 C100 C101 D25 D26 D27 D28 D29 D30 D31 D32 D51 D52 D53 D54 D55 D56 D57 D58 D100 D101 D102 D103 D104 D105 D106 D107 D108 D109""]"
+gla_p06280,P06280,"[""A""]","[""A""]",uniprot,"[""A47 A92 A93 A134 A142 A168 A170 A203 A227 A231""]"
+arsb_P15848,P15848,"[""A""]","[""A""]",uniprot,"[""A53 A54 A91 A145 A147 A242 A300 A301 A318""]"
+gba1_P04062,P04062,"[""A""]","[""A""]",uniprot,"[""A274 A379""]"
+ids_P22304,P22304,"[""A""]","[""A""]",uniprot,"[""A45 A46 A84 A138 A334 A335""]"
+idua_P35475,P35475,"[""A""]","[""A""]",uniprot,"[""A54 A56 A58 A91 A181 A182 A264 A299 A305 A306 A349 A363 A488 A492""]"
+gaa_P10253,P10253,"[""A""]","[""A""]",uniprot,"[""A404 A518 A521 A600 A616 A674""]"
+adamts13_Q76LX8,Q76LX8,"[""A""]","[""A""]",uniprot,"[""A83 A173 A182 A184 A187 A212 A224 A225 A228 A234 A281 A284""]"
+fviii_P00451,P00451,"[""A""]","[""A""]",uniprot,"[""A391 A392 A759 A760 A1667 A1668 A1708 A1709""]"
+kh46_9min,9min,"[""D""]","[""D""]",structure,"[""D43 D57 D76 D80 D86 D87""]"
+ny1-b04_9nnf,9nnf,"[""A""]","[""A""]",structure,"[""A96 A103 A119 A140""]"
+hiv1ca_8qv9,8qv9,"[""A""]","[""A""]",structure,[]
+uricase_P16164,P16164,"[""A""]","[""A""]",uniprot,"[""A23 A68 A69 A170 A187 A235 A236 A262 A264""]"
+chrmine_7w9w,7w9w,"[""A""]","[""A""]",structure,"[""A113 A116 A120 A178 A223 A226 A227 A230 A253 A257""]"
+vsvg_5oyl,5oyl,"[""A""]","[""A""]",structure,[]
+aav2ca_1lp3,1lp3,"[""A""]","[""A""]",structure,[]
+aavdjca_7kfr,7kfr,"[""A""]","[""A""]",structure,[]
+botoxa_3v0a,3v0a,"[""A""]","[""A""]",structure,"[""A223 A224 A227 A262 A363 A366 A370""]"
+spcas9_4oo8,4oo8,"[""A""]","[""A""]",structure,"[""A10 A762 A839 A840 A863 A983 A986 A1333 A1335""]"

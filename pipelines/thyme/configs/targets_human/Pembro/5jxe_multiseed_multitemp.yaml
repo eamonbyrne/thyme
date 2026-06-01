@@ -1,0 +1,44 @@
+output:
+  base_dir: data/thyme/
+proteome:
+  source: dummy
+  graph:
+    primary_k: 9
+    other_ks:
+    - 10
+    - 11
+    other_k_bonus: 0.2
+    lambda_edge: 0.1
+target_protein:
+  structuredb_id: 5jxe
+  ligandmpnn:
+    model_type: protein_mpnn
+    seed:
+    - 1
+    - 12
+    - 123
+    temperature: 
+    - 0.2
+    - 0.4
+    - 0.6
+    file_ending: _thyme
+    chains_to_design:
+    - C,D
+    parse_these_chains_only:
+    - B,C,D
+    batch_size: 1
+    number_of_batches: 1
+  activity:
+    fixed_residues:
+    - C25 C26 C27 C28 C29 C30 C31 C32 C33 C34 C35 C36 C52 C53 C54 C55 C56 C57 C94
+      C95 C96 C97 C98 C99 C100 C101 D25 D26 D27 D28 D29 D30 D31 D32 D51 D52 D53 D54
+      D55 D56 D57 D58 D100 D101 D102 D103 D104 D105 D106 D107 D108 D109
+decoder:
+  num_start_nodes: 5
+  num_final_seqs_per_start_node: 5
+  beam_width: 10
+metrics:
+  immunogenicity:
+    enabled: false
+  structure:
+    enabled: false

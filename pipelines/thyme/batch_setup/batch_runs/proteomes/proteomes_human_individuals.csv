@@ -1,0 +1,12 @@
+proteome_id,proteome.source,proteome.proteome_fasta_path
+hg38_reference,reference,
+hg00479,fasta,/path/to/individual_proteomes/HG00479_proteome.fasta
+hg01055,fasta,/path/to/individual_proteomes/HG01055_proteome.fasta
+hg01131,fasta,/path/to/individual_proteomes/HG01131_proteome.fasta
+hg01610,fasta,/path/to/individual_proteomes/HG01610_proteome.fasta
+hg01697,fasta,/path/to/individual_proteomes/HG01697_proteome.fasta
+hg01845,fasta,/path/to/individual_proteomes/HG01845_proteome.fasta
+hg02232,fasta,/path/to/individual_proteomes/HG02232_proteome.fasta
+hg02406,fasta,/path/to/individual_proteomes/HG02406_proteome.fasta
+na18562,fasta,/path/to/individual_proteomes/NA18562_proteome.fasta
+na18978,fasta,/path/to/individual_proteomes/NA18978_proteome.fasta

@@ -1,0 +1,57 @@
+output:
+  base_dir: data/thyme/
+proteome:
+  source: dummy
+  graph:
+    primary_k: 9
+    other_ks:
+    - 10
+    - 11
+    other_k_bonus: 0.2
+    lambda_edge: 0.1
+target_protein:
+  structuredb_id: 3hg5
+  ligandmpnn:
+    python_binary: python
+    model_type: protein_mpnn
+    seed: 123
+    temperature: 0.2
+    file_ending: _thyme
+    chains_to_design:
+    - A
+    parse_these_chains_only:
+    - A
+    batch_size: 1
+    number_of_batches: 1
+  activity:
+    fixed_residues:
+    - A47 A92 A93 A134 A142 A168 A170 A203 A227 A231
+decoder:
+  num_start_nodes: 10
+  num_final_seqs_per_start_node: 1
+  beam_width: 10
+metrics:
+  immunogenicity:
+    enabled: true
+    mode: both
+    mhcnuggets_python_binary: python
+    mhcnuggets_module: mhcnuggets.src.predict
+    alleles_i:
+    - HLA-A02:01
+    - HLA-B07:02
+    alleles_ii:
+    - HLA-DRB101:01
+    - HLA-DRB107:01
+    lengths_i:
+    - 8
+    - 9
+    - 10
+    - 11
+    lengths_ii:
+    - 15
+    strong_ic50_threshold: 50.0
+    weak_ic50_threshold: 500.0
+    cache_dir: data/immunogenicity_predictions
+    timeout: 3600
+  structure:
+    enabled: false

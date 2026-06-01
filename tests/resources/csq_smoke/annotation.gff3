@@ -1,0 +1,9 @@
+##gff-version 3
+##sequence-region 1 1 12
+#!date 2025-11
+###
+1	Test	gene	1	12	.	+	.	ID=gene:1;biotype=protein_coding;gene_id=GENE1
+1	Test	transcript	1	12	.	+	.	ID=transcript:TXN1;Parent=gene:1;biotype=protein_coding
+1	Test	exon	1	12	.	+	.	ID=exon:EXON1;Parent=transcript:TXN1
+1	Test	CDS	1	12	.	+	0	ID=CDS:TXN1;Parent=transcript:TXN1
+###

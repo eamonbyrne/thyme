@@ -1,0 +1,15 @@
+output:
+  base_dir: data/genome2proteome/
+dataset:
+  name: igsr-1000g
+  sample_id: null # e.g. HG02406
+  random_seed: 1234
+  use_exome_only: false
+reference:
+  build: GRCh38
+  gencode_release: v39
+runtime:
+  num_threads: 8
+  dry_run: false
+annotation:
+  tool: bcftools_csq

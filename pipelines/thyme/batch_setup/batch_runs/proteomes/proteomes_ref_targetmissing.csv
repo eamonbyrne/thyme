@@ -1,0 +1,11 @@
+proteome_id,proteome.source,proteome.proteome_fasta_path
+noHBA_hg38_ref,fasta,/path/to/targetmissing_ref_proteomes/gencode.v39_reference_proteome_HBAdeleted.fasta
+noPembro_hg38_ref,fasta,/path/to/targetmissing_ref_proteomes/gencode.v39_reference_proteome_Pembrodeleted.fasta
+noGLA_hg38_ref,fasta,/path/to/targetmissing_ref_proteomes/gencode.v39_reference_proteome_GLAdeleted.fasta
+noARSB_hg38_ref,fasta,/path/to/targetmissing_ref_proteomes/gencode.v39_reference_proteome_ARSBdeleted.fasta
+noGBA_hg38_ref,fasta,/path/to/targetmissing_ref_proteomes/gencode.v39_reference_proteome_GBAdeleted.fasta
+noIDS_hg38_ref,fasta,/path/to/targetmissing_ref_proteomes/gencode.v39_reference_proteome_IDSdeleted.fasta
+noIDUA_hg38_ref,fasta,/path/to/targetmissing_ref_proteomes/gencode.v39_reference_proteome_IDUAdeleted.fasta
+noGAA_hg38_ref,fasta,/path/to/targetmissing_ref_proteomes/gencode.v39_reference_proteome_GAAdeleted.fasta
+noADAMTS13_hg38_ref,fasta,/path/to/targetmissing_ref_proteomes/gencode.v39_reference_proteome_ADAMTS13deleted.fasta
+noF8_hg38_ref,fasta,/path/to/targetmissing_ref_proteomes/gencode.v39_reference_proteome_F8deleted.fasta

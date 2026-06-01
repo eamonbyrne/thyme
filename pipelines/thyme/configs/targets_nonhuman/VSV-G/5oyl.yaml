@@ -1,0 +1,34 @@
+output:
+  base_dir: data/thyme/
+proteome:
+  source: dummy
+  graph:
+    primary_k: 9
+    other_ks:
+    - 10
+    - 11
+    other_k_bonus: 0.2
+    lambda_edge: 0.1
+target_protein:
+  structuredb_id: 5oyl
+  ligandmpnn:
+    model_type: protein_mpnn
+    seed: 123
+    temperature: 0.2
+    file_ending: _thyme
+    chains_to_design:
+    - A
+    batch_size: 1
+    number_of_batches: 1
+  activity:
+    fixed_residues:
+    - A8 A47 A209 A354
+decoder:
+  num_start_nodes: 5
+  num_final_seqs_per_start_node: 5
+  beam_width: 10
+metrics:
+  immunogenicity:
+      enabled: false
+  structure:
+    enabled: false

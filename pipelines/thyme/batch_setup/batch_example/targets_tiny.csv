@@ -1,0 +1,4 @@
+target_id,target_protein.structuredb_id,target_protein.ligandmpnn.chains_to_design,target_protein.ligandmpnn.parse_these_chains_only,target_protein.ligandmpnn.reference_length_mode,target_protein.activity.fixed_residues
+hba1_1a00,1a00,"[""A""]","[""A""]",structure,"[""A58 A87""]"
+uricase_P16164,P16164,"[""A""]","[""A""]",uniprot,"[""A23 A68 A69 A170 A187 A235 A236 A262 A264""]"
+gla_p06280,P06280,"[""A""]","[""A""]",uniprot,"[""A47 A92 A93 A134 A142 A168 A170 A203 A227 A231""]"

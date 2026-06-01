@@ -1,0 +1,3 @@
+proteome_id,proteome.source,proteome.proteome_fasta_path
+hg38_reference,reference,
+hg02232,fasta,/path/to/individual_proteomes/HG02232_proteome.fasta

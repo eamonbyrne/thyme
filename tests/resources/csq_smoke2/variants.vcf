@@ -1,0 +1,26 @@
+##fileformat=VCFv4.2
+##FORMAT=<ID=GT,Number=1,Type=String,Description="Phased Genotype">
+##contig=<ID=1,length=961945>
+##INFO=<ID=AF,Number=A,Type=Float,Description="Estimated allele frequency in the range (0,1)">
+##INFO=<ID=AC,Number=A,Type=Integer,Description="Total number of alternate alleles in called genotypes">
+##INFO=<ID=NS,Number=1,Type=Integer,Description="Number of samples with data">
+##INFO=<ID=AN,Number=1,Type=Integer,Description="Total number of alleles in called genotypes">
+##INFO=<ID=EAS_AF,Number=A,Type=Float,Description="Allele frequency in the EAS populations calculated from AC and AN, in the range (0,1)">
+##INFO=<ID=EUR_AF,Number=A,Type=Float,Description="Allele frequency in the EUR populations calculated from AC and AN, in the range (0,1)">
+##INFO=<ID=AFR_AF,Number=A,Type=Float,Description="Allele frequency in the AFR populations calculated from AC and AN, in the range (0,1)">
+##INFO=<ID=AMR_AF,Number=A,Type=Float,Description="Allele frequency in the AMR populations calculated from AC and AN, in the range (0,1)">
+##INFO=<ID=SAS_AF,Number=A,Type=Float,Description="Allele frequency in the SAS populations calculated from AC and AN, in the range (0,1)">
+##INFO=<ID=VT,Number=.,Type=String,Description="indicates what type of variant the line represents">
+##INFO=<ID=EX_TARGET,Number=0,Type=Flag,Description="indicates whether a variant is within the exon pull down target boundaries">
+##INFO=<ID=DP,Number=1,Type=Integer,Description="Approximate read depth; some reads may have been filtered">
+### Below from !bcftools view /content/thyme/data/genomehandling/proteomes/HG01697/HG01697.merged.chr.norm.vcf.gz | head -400
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	SAMPLE
+1	5	.	C	A	.	PASS	.	GT	0|1
+1	924533	.	A	G	.	PASS	AC=2;AN=2;DP=5634;AF=0.75;EAS_AF=0.7;EUR_AF=0.98;AFR_AF=0.4;AMR_AF=0.94;SAS_AF=0.9;VT=SNP;NS=2548	GT	1|1
+1	942451	.	T	C	.	PASS	AC=2;AN=2;DP=15856;AF=1;EAS_AF=1;EUR_AF=1;AFR_AF=1;AMR_AF=1;SAS_AF=1;EX_TARGET;VT=SNP;NS=2548	GT	1|1
+1	946247	.	G	A	.	PASS	AC=1;AN=2;DP=236102;AF=0.44;EAS_AF=0.63;EUR_AF=0.64;AFR_AF=0.06;AMR_AF=0.44;SAS_AF=0.57;EX_TARGET;VT=SNP;NS=2548	GT	0|1
+1	952421	.	A	G	.	PASS	AC=2;AN=2;DP=171631;AF=0.92;EAS_AF=0.92;EUR_AF=0.95;AFR_AF=0.9;AMR_AF=0.92;SAS_AF=0.92;EX_TARGET;VT=SNP;NS=2548	GT	1|1
+1	953259	.	T	C	.	PASS	AC=2;AN=2;DP=224612;AF=0.92;EAS_AF=0.92;EUR_AF=0.95;AFR_AF=0.91;AMR_AF=0.92;SAS_AF=0.92;EX_TARGET;VT=SNP;NS=2548	GT	1|1
+1	953274	.	T	C	.	PASS	AC=0;AN=2;DP=203918;AF=0;EAS_AF=0;EUR_AF=0;AFR_AF=0;AMR_AF=0;SAS_AF=0;EX_TARGET;VT=SNP;NS=2548	GT	0|0
+1	953279	.	T	C	.	PASS	AC=2;AN=2;DP=191585;AF=0.92;EAS_AF=0.92;EUR_AF=0.95;AFR_AF=0.91;AMR_AF=0.92;SAS_AF=0.92;EX_TARGET;VT=SNP;NS=2548	GT	1|1
+1	961945	.	G	C	.	PASS	AC=2;AN=2;DP=232058;AF=0.86;EAS_AF=0.92;EUR_AF=0.94;AFR_AF=0.7;AMR_AF=0.89;SAS_AF=0.92;EX_TARGET;VT=SNP;NS=2548	GT	1|1

@@ -1,0 +1,17 @@
+proteome_id,proteome.source,proteome.proteome_fasta_path
+human,fasta,/path/to/species_proteomes/human_proteome_UP000005640_9606.fasta
+macaque,fasta,/path/to/species_proteomes/macaque_proteome_UP000006718_9544.fasta
+cynomolgus,fasta,/path/to/species_proteomes/cynomolgus_proteome_UP000233100_9541.fasta
+mouse,fasta,/path/to/species_proteomes/mouse_proteome_UP000000589_10090.fasta
+rat,fasta,/path/to/species_proteomes/rat_proteome_UP000002494_10116.fasta
+hg38_reference,reference,
+hg00479,fasta,/path/to/individual_proteomes/HG00479_proteome.fasta
+hg01055,fasta,/path/to/individual_proteomes/HG01055_proteome.fasta
+hg01131,fasta,/path/to/individual_proteomes/HG01131_proteome.fasta
+hg01610,fasta,/path/to/individual_proteomes/HG01610_proteome.fasta
+hg01697,fasta,/path/to/individual_proteomes/HG01697_proteome.fasta
+hg01845,fasta,/path/to/individual_proteomes/HG01845_proteome.fasta
+hg02232,fasta,/path/to/individual_proteomes/HG02232_proteome.fasta
+hg02406,fasta,/path/to/individual_proteomes/HG02406_proteome.fasta
+na18562,fasta,/path/to/individual_proteomes/NA18562_proteome.fasta
+na18978,fasta,/path/to/individual_proteomes/NA18978_proteome.fasta

@@ -1,0 +1,79 @@
+output:
+  base_dir: data/thyme/
+proteome:
+  source: fasta
+  proteome_fasta_path: /content/drive/MyDrive/thyme_data/individual_proteomes/HG00479_proteome_GLAdeleted.fasta
+  graph:
+    primary_k: 9
+    other_ks:
+    - 10
+    - 11
+    other_k_bonus: 0.2
+    lambda_edge: 0.1
+    count_clip: 10
+    ann_use_residue_features: true
+target_protein:
+  structuredb_id: 3hg5
+  ligandmpnn:
+    python_binary: external/.venvs/ligandmpnn/bin/python
+    model_type: protein_mpnn
+    reference_length_mode: uniprot
+    seed: 123
+    temperature: 0.2
+    file_ending: _thyme
+    chains_to_design:
+    - A
+    parse_these_chains_only:
+    - A
+    batch_size: 1
+    number_of_batches: 1
+  activity:
+    fixed_residues:
+    - A47 A92 A93 A134 A142 A168 A170 A203 A227 A231
+decoder:
+  ranking_metric: sequence_composite_v1
+  final_selection:
+    top_sequences: 10
+    ranking_metric: sequence_composite_v1
+    dedupe_sequences: true
+  funnel:
+    enabled: true
+    explore:
+      num_start_nodes: 100
+      num_final_seqs_per_start_node: 1
+      beam_width: 10
+      top_k_ann: 100
+      ranking_metric: sequence_composite_v1
+    refine:
+      top_start_nodes: 12
+      num_final_seqs_per_start_node: 10
+      beam_width: 20
+metrics:
+  immunogenicity:
+    enabled: true
+    mode: mhc-ii
+    mhcnuggets_python_binary: external/.venvs/mhcnuggets/bin/python
+    mhcnuggets_module: mhcnuggets.src.predict
+    alleles_ii:
+    - HLA-DRB101:01
+    - HLA-DRB103:01
+    - HLA-DRB104:01
+    - HLA-DRB104:05
+    - HLA-DRB107:01
+    - HLA-DRB108:02
+    - HLA-DRB109:01
+    - HLA-DRB111:01
+    - HLA-DRB112:01
+    - HLA-DRB113:02
+    - HLA-DRB115:01
+    lengths_ii:
+    - 15
+    strong_ic50_threshold: 50.0
+    weak_ic50_threshold: 500.0
+    cache_dir: data/thyme/immunogenicity_predictions
+    timeout: 3600
+  structure:
+    enabled: true
+    compute_tm_score: false
+    reference_chain_id: A
+    model: boltz2

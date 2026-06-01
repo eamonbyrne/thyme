@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "thyme"
+version = "0.1.0"
+description = "Pipelines for personalized protein redesign and proteome-aware sequence filtering."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+dependencies = [
+  "biopython",
+  "requests",
+  "numpy",
+  "pandas",
+  "scikit-learn",
+  "matplotlib",
+  "seaborn",
+  "scipy",
+  "hnswlib",
+  "plotly",
+  "PyYAML",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest",
+]
+
+[project.scripts]
+thyme = "run_thyme:main"
+thyme-batch = "run_thyme_batch:main"
+genome2proteome = "run_genome2proteome:main"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = [
+  ".",
+  "pipelines/thyme/src",
+  "pipelines/genome2proteome/src",
+]
+include = [
+  "common*",
+  "pipelines*",
+  "thyme*",
+  "genome2proteome*",
+]
+
+[tool.pytest.ini_options]
+pythonpath = [
+  ".",
+  "pipelines/thyme/src",
+  "pipelines/genome2proteome/src",
+]

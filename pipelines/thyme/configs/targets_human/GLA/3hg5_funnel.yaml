@@ -1,0 +1,52 @@
+output:
+  base_dir: data/thyme/
+proteome:
+  source: dummy
+  graph:
+    primary_k: 9
+    other_ks:
+    - 10
+    - 11
+    other_k_bonus: 0.2
+    lambda_edge: 0.1
+    count_clip: 10
+target_protein:
+  structuredb_id: 3hg5
+  ligandmpnn:
+    model_type: protein_mpnn
+    reference_length_mode: uniprot
+    seed: 123
+    temperature: 0.2
+    file_ending: _thyme
+    chains_to_design:
+    - A
+    parse_these_chains_only:
+    - A
+    batch_size: 1
+    number_of_batches: 1
+  activity:
+    fixed_residues:
+    - A47 A92 A93 A134 A142 A168 A170 A203 A227 A231
+decoder:
+  ranking_metric: sequence_composite_v1
+  final_selection:
+    top_sequences: 10
+    ranking_metric: sequence_composite_v1
+    dedupe_sequences: true
+  funnel:
+    enabled: true
+    explore:
+      num_start_nodes: 100
+      num_final_seqs_per_start_node: 1
+      beam_width: 10
+      top_k_ann: 100
+      ranking_metric: sequence_composite_v1
+    refine:
+      top_start_nodes: 12
+      num_final_seqs_per_start_node: 10
+      beam_width: 20
+metrics:
+  immunogenicity:
+    enabled: false
+  structure:
+    enabled: false
