@@ -6,15 +6,27 @@ Proteome-aware protein redesign for reducing predicted immunogenicity while pres
 
 This project was developed under the working name `single-human-izer`; the public release is named `thyme`.
 
+## Manuscript
+
+The manuscript PDF, as well as manuscript files, figure-generation notebooks, and processed result tables, are distributed as GitHub Release assets rather than committed to the main repository.
+
+- Download the [latest manuscript PDF](https://github.com/eamonbyrne/thyme/releases/latest/download/thyme-manuscript.pdf) [6.5 MiB]
+- Download the [latest manuscript source and results archive](https://github.com/eamonbyrne/thyme/releases/latest/download/thyme-manuscript-assets.zip) [184 MB]
+
+### Author Contributions
+E.F.X. Byrne conceptualized the study, designed and implemented the Thyme-1 pipeline, curated datasets, performed computational experiments, analyzed results, generated figures, and drafted the manuscript.
+S. Pillay reviewed the code and methodologies, evaluated the theoretical basis of the graph construction and decoding strategy, contributed to interpretation of the algorithmic approach, and reviewed the manuscript.
+All authors approved the final manuscript.
+
 ## Contents
 
+- [Manuscript](#manuscript)
 - [Installation](#installation)
 - [Quickstart](#quickstart)
 - [How It Works](#how-it-works)
 - [Configuration](#configuration)
 - [Outputs](#outputs)
 - [Common Workflows](#common-workflows)
-- [Manuscript](#manuscript)
 - [Documentation](#documentation)
 - [Repository Layout](#repository-layout)
 
@@ -31,7 +43,7 @@ pip install -e ".[dev]"
 The main pipeline expects LigandMPNN for structure-conditioned sequence probabilities. The helper script can install the external tools used by the default workflows:
 
 ```bash
-bash scripts/setup_external_tools.sh
+DOWNLOAD_LIGANDMPNN_MODELS=1 bash scripts/setup_external_tools.sh
 ```
 
 For genome-derived proteomes, install the required command-line tools:
@@ -179,12 +191,7 @@ genome2proteome \
   --external_save_dirpath /tmp/proteomes
 ```
 
-## Manuscript
 
-Manuscript files, figure-generation notebooks, processed result tables, and the manuscript PDF are distributed as GitHub Release assets rather than committed to the main repository.
-
-- [Latest manuscript PDF](https://github.com/eamonbyrne/thyme/releases/latest/download/thyme-manuscript.pdf)
-- [Latest manuscript source and results archive](https://github.com/eamonbyrne/thyme/releases/latest/download/thyme-manuscript-assets.zip)
 
 
 ## Documentation

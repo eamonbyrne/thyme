@@ -63,6 +63,7 @@ def test_batch_runner_resume_and_summarize(monkeypatch, tmp_path: Path):
     assert len(rows) == 2
 
     def fake_subprocess_run(command, check, stdout, stderr, text):
+        commands.append(command)
         cfg_path = Path(command[command.index("--config") + 1])
         cfg = yaml.safe_load(cfg_path.read_text(encoding="utf-8"))
         output_base = Path(cfg["output"]["base_dir"])
@@ -89,10 +90,12 @@ def test_batch_runner_resume_and_summarize(monkeypatch, tmp_path: Path):
         df.to_csv(out_dir / "decoded_sequences_metrics.csv", index=False)
         return types.SimpleNamespace(returncode=0)
 
+    commands = []
     monkeypatch.setattr(batch_runner.subprocess, "run", fake_subprocess_run)
 
     summary_a = batch_runner.run_manifest(manifest_path=manifest_path, max_workers=2, resume=False)
     assert summary_a["succeeded"] == 2
+    assert all(command[:3] == [sys.executable, "-m", "thyme.cli"] for command in commands)
 
     summary_b = batch_runner.run_manifest(manifest_path=manifest_path, max_workers=2, resume=True)
     assert summary_b["skipped"] == 2
