@@ -7,6 +7,10 @@ name = "thyme"
 version = "0.1.0"
 description = "Pipelines for personalized protein redesign and proteome-aware sequence filtering."
 readme = "README.md"
+authors = [
+  { name = "Eamon Byrne" },
+  { name = "Samara Pillay" },
+]
 license = { text = "Apache-2.0" }
 requires-python = ">=3.10"
 dependencies = [
@@ -29,9 +33,9 @@ dev = [
 ]
 
 [project.scripts]
-thyme = "run_thyme:main"
-thyme-batch = "run_thyme_batch:main"
-genome2proteome = "run_genome2proteome:main"
+thyme = "thyme.cli:main"
+thyme-batch = "thyme.batch.cli:main"
+genome2proteome = "genome2proteome.cli:main"
 
 [tool.setuptools]
 include-package-data = true

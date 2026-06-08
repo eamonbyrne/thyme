@@ -9,7 +9,7 @@ External tools, model weights, and downloaded datasets are governed by their own
 ## Setup Script
 
 ```bash
-bash scripts/setup_external_tools.sh
+DOWNLOAD_LIGANDMPNN_MODELS=1 bash scripts/setup_external_tools.sh
 ```
 
 The setup script can:
@@ -48,7 +48,7 @@ target_protein:
 
 ## MHCnuggets
 
-MHCnuggets is only required when immunogenicity metrics are enabled.
+MHCnuggets is only required when immunogenicity metrics are enabled. This package does not use GPUs.
 
 ```yaml
 metrics:
@@ -59,7 +59,7 @@ metrics:
 
 ## Structure Prediction Backends
 
-Structure metrics require a supported structure predictor. These are optional and GPU usage is recommended.
+Structure metrics (i.e. `metrics.structure.enabled: true`) require a supported structure predictor (e.g. `metrics.structure.model: protenix`) to be installed. These are optional and GPU usage is recommended.
 
 Examples:
 
@@ -69,6 +69,20 @@ pip install "boltz[cuda]" -U
 ```
 
 The first Protenix inference may download model checkpoints.
+
+TM-align is also required when `metrics.structure.compute_tm_score: true` is enabled. The executable must be available on `PATH` as `TMalign`, or configured with `metrics.tmalign_binary`.
+
+Colab/Linux source install example:
+
+```bash
+wget https://aideepmed.com/TM-align/TMalign.cpp
+g++ -static -O3 -ffast-math -lm -o TMalign TMalign.cpp
+mv TMalign /usr/local/bin/
+TMalign -h
+rm TMalign.cpp
+```
+
+See [configuration.md](configuration.md) for other options.
 
 ## Genome2Proteome Command-Line Tools
 

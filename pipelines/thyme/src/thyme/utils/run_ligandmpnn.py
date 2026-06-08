@@ -15,6 +15,10 @@ PIPELINE_DATA_ROOT = DATA_DIR / "thyme"
 DEFAULT_TARGET_PROTEIN_ROOT = PIPELINE_DATA_ROOT / "target_proteins"
 DEFAULT_TARGET_PROTEIN_ROOT.mkdir(parents=True, exist_ok=True)
 
+_DEFAULT_MODEL_PARAMS = {
+    "protein_mpnn": "proteinmpnn_v_48_020.pt",
+}
+
 
 def _resolve_python_binary(value: str) -> str:
     """Resolve repo-relative interpreter paths to absolute paths."""
@@ -27,6 +31,34 @@ def _resolve_python_binary(value: str) -> str:
             # keep their environment semantics instead of collapsing to the base Python.
             return os.path.abspath(os.fspath(PROJECT_ROOT / path))
     return value
+
+
+def _validate_ligandmpnn_install(model_type: str) -> None:
+    """Fail early with setup instructions when required LigandMPNN assets are missing."""
+    ligandmpnn_dir = Path(LIGANDMPNN_DIR)
+    run_py = ligandmpnn_dir / "run.py"
+    if not run_py.exists():
+        raise FileNotFoundError(
+            f"LigandMPNN run.py not found at {run_py}. "
+            "Install external tools from the repository root with: "
+            "DOWNLOAD_LIGANDMPNN_MODELS=1 bash scripts/setup_external_tools.sh"
+        )
+
+    checkpoint_name = _DEFAULT_MODEL_PARAMS.get(str(model_type))
+    if not checkpoint_name:
+        return
+
+    checkpoint_path = ligandmpnn_dir / "model_params" / checkpoint_name
+    if checkpoint_path.exists():
+        return
+
+    raise FileNotFoundError(
+        f"LigandMPNN checkpoint not found: {checkpoint_path}. "
+        "Download the model weights from the repository root with: "
+        "DOWNLOAD_LIGANDMPNN_MODELS=1 bash scripts/setup_external_tools.sh. "
+        "Alternatively, from external/LigandMPNN run: "
+        "bash ./get_model_params.sh ./model_params"
+    )
 
 
 def _infer_sequence_length_from_log_probs(log_probs: np.ndarray) -> int | None:
@@ -144,10 +176,12 @@ def run_ligandmpnn(
             out_subdir.mkdir(parents=True, exist_ok=True)
 
             python_binary = _resolve_python_binary(str(get_cfg_value(mpnn_cfg, "python_binary", "python")))
+            model_type = str(get_cfg_value(mpnn_cfg, "model_type", "protein_mpnn"))
+            _validate_ligandmpnn_install(model_type)
             cmd = [
                 python_binary,
                 str(Path(LIGANDMPNN_DIR) / "run.py"),
-                "--model_type", str(get_cfg_value(mpnn_cfg, "model_type", "protein_mpnn")),
+                "--model_type", model_type,
                 "--pdb_path", str(structure_path),
                 "--out_folder", str(out_subdir),
                 "--batch_size", str(get_cfg_value(mpnn_cfg, "batch_size", 1)),

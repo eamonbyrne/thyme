@@ -241,7 +241,7 @@ def _log_wandb(
 
 def _run_one_row(
     row: Dict[str, str],
-    run_script: Path,
+    run_command_prefix: list[str],
     resume: bool,
     retry_failed: bool,
     wandb_project: Optional[str],
@@ -275,8 +275,7 @@ def _run_one_row(
     )
 
     command = [
-        sys.executable,
-        str(run_script),
+        *run_command_prefix,
         "--config",
         row["config_path"],
         "--external_save_dirpath",
@@ -360,9 +359,12 @@ def run_manifest(
     if not rows:
         return {"total": 0, "succeeded": 0, "failed": 0, "skipped": 0}
 
-    resolved_script = run_script or (Path.cwd() / "run_thyme.py")
-    if not resolved_script.exists():
-        raise FileNotFoundError(f"thyme run script not found: {resolved_script}")
+    if run_script is not None:
+        if not run_script.exists():
+            raise FileNotFoundError(f"thyme run script not found: {run_script}")
+        run_command_prefix = [sys.executable, str(run_script)]
+    else:
+        run_command_prefix = [sys.executable, "-m", "thyme.cli"]
 
     max_workers = max(1, int(max_workers))
     for row in rows:
@@ -384,7 +386,7 @@ def run_manifest(
             pool.submit(
                 _run_one_row,
                 row=row,
-                run_script=resolved_script,
+                run_command_prefix=run_command_prefix,
                 resume=resume,
                 retry_failed=retry_failed,
                 wandb_project=wandb_project,
